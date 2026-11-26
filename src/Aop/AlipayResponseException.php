@@ -9,12 +9,13 @@ class AlipayResponseException extends \Exception
     private $errCode;
 
     /**
-     * @param array $res
+     * @param array|null $res
      */
     public function __construct($res)
     {
+        $res = is_array($res) ? $res : [];
         $this->res = $res;
-        $this->retCode = $res['code'];
+        $this->retCode = $res['code'] ?? null;
         if (isset($res['sub_msg'])) {
             $this->errCode = $res['sub_code'];
             $message = '['.$res['sub_code'].']'.$res['sub_msg'];
